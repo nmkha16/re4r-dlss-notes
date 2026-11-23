@@ -11,10 +11,30 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) ·
-[v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) ·
-[v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) ·
-[v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) ·
+[v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) ·
+[v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) ·
+[v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) ·
+[v0.1.0](#v010)
+
+## v0.7.3
+
+*2026-11-23*
+
+### Install / update
+- **Fluffy Mod Manager** (`re4r-dlss-v0.7.3-fluffy.zip`): the complete package, same entries as v0.7.2 (**RE4R DLSS + FSR4 (Main)** plus the add-ons for your card).
+- **Chinese language** (`re4r-dlss-v0.7.3-zh-CN-fluffy.zip`, optional, separate download): import it into Fluffy next to the main zip. It shows as **Chinese language (Simplified Chinese)** under the main mod's **+**.
+
+Your settings are kept.
+
+### What's new
+
+### Panel in Simplified Chinese (optional)
+- With the Chinese language add-on installed, choose **简体中文** with **Language**, the last control in **Tools**. Restart the game after installing the add-on. English stays the default, your choice is saved, and removing the add-on restores English after a restart.
+- The add-on carries the Noto Sans CJK SC font. The panel uses it only while Chinese is selected, so the English panel keeps REFramework's usual font.
+
+### Ray tracing denoisers
+- **Fixed: noisy image with ray-traced GI (RE4R Graphics Enhancement) until Ray Reconstruction or Ray Regeneration was turned off and on.** The mod could learn the game's ray tracing textures on the title screen or a loading screen, before RaytraceGI took over. The game's denoisers were then skipped with nothing in their place. The mod now notices when the game switches to or from the GI passes and learns the textures again.
 
 ## v0.7.2
 
