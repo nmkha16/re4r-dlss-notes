@@ -11,11 +11,49 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) ·
-[v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) ·
-[v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) ·
-[v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) ·
-[v0.1.0](#v010)
+Newest version first. Versions: [v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) ·
+[v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) ·
+[v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) ·
+[v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) ·
+[v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.7.4
+
+*2026-11-27*
+
+### Install / update
+- **Main Fluffy download:** `re4r-dlss-v0.7.4-fluffy.zip`, the main mod and the runtime add-ons for your card.
+- **Optional Simplified Chinese download:** `re4r-dlss-v0.7.4-zh-CN-fluffy.zip`. Import it next to the main ZIP and enable it under **RE4R DLSS + FSR4 (Main)** with its **+** button.
+- **Manual update:** extract `re4r-dlss-v0.7.4-update.zip` into the game folder. For Chinese, also copy the optional add-on's `reframework` folder into the game folder.
+
+Your settings are kept. The settings file is rewritten once to the new layout, and the old one is saved next to it as `re4dlss.ini.v18.bak` (or the matching version). Ray Reconstruction's new denoiser setting starts on **Auto** for everyone.
+
+### Ray Reconstruction: boiling lighting fixed
+- Fixed lighting and shadows that boiled and crawled on walls and ground with Ray Reconstruction, most visible with ray-traced GI (RE4R Graphics Enhancement). The cause: the game's own reflection denoisers were skipped, and with ray-traced GI the game's "reflections" cover every surface, rough walls and ground included.
+- New **Game's ray tracing denoiser** dropdown under Full-resolution reflections:
+  - **Auto (recommended):** with ray-traced GI, keeps all of the game's denoisers. With the game's own reflections only, keeps them all unless the reflections are traced at about the render resolution, then lets RR denoise the reflections.
+  - **Keep all of the game's denoisers:** the game denoises, RR upscales and polishes the clean result. No boiling, the most stable.
+  - **Keep the game's GI denoiser:** RR denoises the reflections itself. Sharper reflections, but can boil on rough surfaces.
+- If lighting or shadows boil, choose **Keep all of the game's denoisers**.
+
+### Ray Reconstruction: other changes
+- Added **Full-resolution reflections** (on by default): while Ray Reconstruction or Ray Regeneration is on, the game traces its reflections at full resolution instead of half. Less noise, at a GPU cost. With RR and Ray Regeneration both off, the game keeps its own setting.
+- Added **Reflection hit distance** (Advanced, experimental): only used while the game's reflection denoisers are skipped.
+- Ray Reconstruction now follows the camera of the exact frame the game traced, read from the game's own ray tracing data every frame (negligible cost).
+- The game's denoisers are only skipped while Ray Reconstruction is actually running. Before, a frame where RR couldn't run (starting up, a failed feature, a missing input) showed the raw, very noisy reflection.
+- Settings now keep working without toggling RR off and on: through DLSS mode changes, loads, menus and the ray-traced GI script switching on or off. The textures RR reads are checked every 2 seconds and picked up again when the game replaces them.
+- Fixed a quarter-screen GI picture in the top left at DLAA with the game's GI denoiser kept.
+- Fixed a GPU hang (driver reset) a moment after the game replaced its ray tracing textures.
+- Fixed bounced light and reflections keeping the old G-buffer after a DLSS mode change (for example Quality to DLAA).
+- Removed **Reduce white flashes**, the raw-ray options and the diagnosis option. The new denoiser setting covers what they were for.
+
+### Debug logging
+- With Debug logging on and Ray Reconstruction or Ray Regeneration on, `re4dlss.log` gets one ray tracing line every 5 seconds: what RR is doing, which of the game's denoisers run, the traced size and resolution, history resets and the camera source.
+
+### Known issues
+- Auto letting RR denoise the reflections (game's own reflections only, traced at about the render resolution) is untested. If reflections boil there, choose **Keep all of the game's denoisers**.
+- Ray Regeneration (AMD) changes in this version have not been tested on a Radeon.
+- Other known issues from v0.7.3 still apply.
 
 ## v0.7.3
 
