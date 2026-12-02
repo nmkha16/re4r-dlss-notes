@@ -11,11 +11,47 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) ·
-[v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) ·
-[v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) ·
-[v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) ·
-[v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.7.5](#v075) · [v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) ·
+[v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) ·
+[v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) ·
+[v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) ·
+[v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.7.5
+
+*2026-12-02*
+
+### Install / update
+- **Main Fluffy download:** `re4r-dlss-v0.7.5-fluffy.zip`, the main mod and the runtime add-ons for your card.
+- **Optional Simplified Chinese download:** `re4r-dlss-v0.7.5-zh-CN-fluffy.zip`. Import it next to the main ZIP and enable it under **RE4R DLSS + FSR4 (Main)** with its **+** button.
+- **Manual update:** extract `re4r-dlss-v0.7.5-update.zip` into the game folder. For Chinese, also copy the optional add-on's `reframework` folder into the game folder.
+
+Your settings are kept. The settings file is rewritten once, and the old one is saved next to it as `re4dlss.ini.v19.bak` (or the matching version). The update turns the **Scope Fix** on for everyone once, with **Bio scope upscaler** set to the mod's upscaler, which the fix needs.
+
+### Scope Fix (was Bio Scope Lens fix, no longer experimental)
+- The scope's lens is now found from the game's own lens draw, every frame. The fix works at any FOV, zoom and weapon sway, and while raising the scope. The old detection guessed the lens from the finished image and failed in some sessions, which brought the blur back.
+- **Bio scope:** renders with camera jitter, and the main screen keeps its frame history with the thermal picture's own motion on the lens. Sharp, and no smear when panning over foliage.
+- **ACOG and high-power scope (zoomed):** the picture inside the scope no longer stutters with frame generation while the world around it is smooth, and no longer smears. Needs **Scopes upscaler** set to DLSS or AMD FSR (Scope page).
+- Works with the mod's **AMD FSR 3/4** upscaler too (before: DLSS only). Off only with Game FSR 2.
+- On by default.
+
+### Sharp bio scope reticle
+- The game's reticle is now hidden and the mod's drawn exactly while the lens is on screen, decided from the game's lens draw. Before, in some sessions the game's own reticle stayed visible and ghosted.
+- The mod's reticle follows the lens: its centre (sway) and its size.
+
+### Panel
+- **Sharpness** now also shows with the mod's AMD FSR upscaler. FSR runs with its own sharpening off, so AMD users had no sharpening at all before.
+- **Scope Fix** on the Fixes page (renamed), with an updated tooltip. Simplified Chinese updated.
+
+### For bug reports and testing
+- With **Developer tools** on (`DeveloperTools=1`), **F1** saves the current frame's images, including each scope's own picture, to `reframework\data\re4dlss\hudcap`.
+- `ViewInputLog=1` in `[Advanced]` logs what DLSS gets for every view (main screen, scopes) every 2 seconds.
+
+### Known issues
+- **Scopes upscaler** still starts on **Game FSR 2** for new settings files. With it there, the ACOG and high-power scopes keep the old behaviour (stutter with frame generation, smear). Set it to DLSS or AMD FSR on the Scope page.
+- The Scope Fix with the mod's AMD FSR was tested on an NVIDIA card with FSR 3.1.6. FSR 4 and Radeon cards are untested.
+- The bio scope on the mod's upscaler costs two extra upscaler runs while it is up.
+- Other known issues from v0.7.4 still apply.
 
 ## v0.7.4
 
