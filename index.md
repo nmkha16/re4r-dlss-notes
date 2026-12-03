@@ -11,11 +11,46 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.5](#v075) · [v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) ·
-[v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) ·
-[v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) ·
-[v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) ·
-[v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.7.6](#v076) · [v0.7.5](#v075) · [v0.7.4](#v074) · [v0.7.3](#v073) ·
+[v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) ·
+[v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) ·
+[v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) ·
+[v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.7.6
+
+*2026-12-03*
+
+### Install / update
+- **Main Fluffy download:** `re4r-dlss-v0.7.6-fluffy.zip`, the main mod and the runtime add-ons for your card.
+- **Optional Simplified Chinese download:** `re4r-dlss-v0.7.6-zh-CN-fluffy.zip`. Import it next to the main ZIP and enable it under **RE4R DLSS + FSR4 (Main)** with its **+** button.
+- **Manual update:** extract `re4r-dlss-v0.7.6-update.zip` into the game folder. For Chinese, also copy the optional add-on's `reframework` folder into the game folder.
+
+Your settings are kept.
+
+### One-View Scope (new Scopes page)
+- **Single-view zoomed scopes:** renders scopes directly through the zoomed main camera and disables the second `ScopeCamera`, removing the second scene render for higher FPS, full main-view resolution, and full DLSS / FSR / Frame Generation support (works with Frame Generation off, 1x, or multi-frame generation, in both SDR and HDR).
+- **All scoped rifles & characters:** tracks all `ScopeCamera` objects in the scene (SR M1903, Stingray, CQBR, Ada, Mercenaries) and recovers cleanly after loading saves.
+- **Post-HUDless reticle & eyepiece overlay:** draws reticles and the optional circular eyepiece ring after Frame Generation's HUD-less copy so reticles stay sharp and never ghost while panning.
+  - **Show reticle** toggle: turn the reticle off for a clean view (the eyepiece ring stays if enabled).
+  - **Reticle modes:** **Auto** (picks ACOG, High-Power Duplex, or Bio scope from the reticle the game itself puts on the mounted scope's lens; zoom level and FOV mods don't affect it), **ACOG**, **Bio scope**, **Duplex**, or **Custom** (separate per-scope dropdowns for ACOG, High-Power, and Bio scope).
+  - **Native-resolution procedural reticles:** solid-black ACOG chevron with subtle red center glow, thin High-Power Duplex with mil-dot ticks and red center dot, and Bio scope duplex (toned to match the game's own) — always available even before the game streams its reticle textures into VRAM.
+- **Bio scope thermal support (one-view):**
+  - Routes the game's `ScopePostEffectFilter` onto the main camera while disabling `MotionBlur` and `Bloom`.
+  - **Bio scope DLSS upscaling:** runs a dedicated DLSS / FSR Super Resolution pass on the post-filter thermal output using the main camera's jitter, depth, and motion vectors (still zero extra scene views).
+  - **Thermal brightness** slider (`0.10`–`1.50`, default `0.55`): applied before Frame Generation's HUD-less copy so generated frames stay smooth.
+  - **Force thermal on all scopes:** applies thermal vision to ACOG and high-power scopes too.
+- **Customization:** **Scale** slider (`0.50`–`1.60`, default `1.00`), **Eyepiece ring**, **Hide weapon mesh**, and **Hide character mesh** (Leon, Ada, and Mercenaries characters).
+
+### Fixes
+- **AMD RX 9000 HDR / display mode change crash (FSR Frame Generation):** releases FSR's swapchain context when RE Engine creates a new swapchain on HDR or display mode changes, fixing the `E_ACCESSDENIED` crash (confirmed fixed on Radeon RX 9000).
+
+### Panel & localization
+- Added the **Scopes** page to the REFramework panel (all settings saved in `reframework\data\re4dlss\ui.json`).
+- Updated Simplified Chinese (`zh-CN`) translations for the new **Scopes** page.
+
+### Known issues
+- Other known issues from v0.7.5 still apply.
 
 ## v0.7.5
 
