@@ -11,11 +11,56 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.6](#v076) · [v0.7.5](#v075) · [v0.7.4](#v074) · [v0.7.3](#v073) ·
-[v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) ·
-[v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) ·
-[v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) ·
-[v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.7.7](#v077) · [v0.7.6](#v076) · [v0.7.5](#v075) · [v0.7.4](#v074) ·
+[v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) ·
+[v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) ·
+[v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) ·
+[v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.7.7
+
+*2026-12-05*
+
+### Install / update
+- **Main Fluffy download:** `re4r-dlss-v0.7.7-fluffy.zip`, the main mod and the runtime add-ons for your card.
+- **Optional Simplified Chinese download:** `re4r-dlss-v0.7.7-zh-CN-fluffy.zip`. Import it next to the main ZIP and enable it under **RE4R DLSS + FSR4 (Main)** with its **+** button.
+- **Manual update:** extract `re4r-dlss-v0.7.7-update.zip` into the game folder. For Chinese, also copy the optional add-on's `reframework` folder into the game folder.
+
+Your settings are kept.
+
+### One-View Bio Scope — weak points, colours and zoom-in
+- **Weak-point glow is back:** Plagas (including the Regenerators' internal ones) glow red/white through the One-View Bio scope's thermal view, like the original scope. The mod reads where the game marks the weak points and paints them in with the game's own colours, at full resolution with soft edges.
+- **Deeper bio scope blue (new, optional):** a **Deeper bio scope blue** checkbox with a **Blue depth** slider (`0.10`–`0.90`, default `0.40`) turns One-View's light teal into the deep blue of the original bio scope. Warm bodies, the orange enemy highlight and weak points are left as they are. Off by default; applies live.
+- **Sharper zoom-in:** while the scope is being raised (before the thermal view appears), the main view now keeps DLSS instead of dropping to a smeary picture.
+- **Smoother zoom-in for Ada:** the camera now waits for the rifle to settle before lining up with it (adapts to each character's raise), so the view no longer drifts toward the centre at the end of the zoom-in.
+
+### One-View Scope — Native C++ controller & polish
+- **Native C++ scope controller:** ported the per-frame One-View Scope controller from Lua into `re4dlss.dll` (zero per-frame Lua overhead; Lua only writes `oneview_cfg.txt` when you change a setting).
+- **Reticle & eyepiece sway:** added toggleable **Reticle sway** (subtle inertia + breathing sway on the reticle and eyepiece ring, held dead-center on initial zoom-in so it settles cleanly) and a **Reticle sway sensitivity** slider (`0.20`–`3.00`, default `1.00`).
+- **Natural zoom-in timing:** added an eyepiece distance entry gate (`<= 0.60 m`) so One-View activates right as the scope reaches Leon's eye instead of mid-raise.
+- **Eyepiece ring & reticle improvements:**
+  - Removed the dark vignette blur halo around the eyepiece ring in favor of a crisp 1-pixel anti-aliased edge.
+  - Added **Eyepiece ring size** slider (`0.30`–`0.80`, default `0.56`).
+  - Added **Procedural reticle** toggle (always use the sharp native-resolution procedural reticles instead of streamed game textures).
+  - Updated the procedural Bio scope reticle tones and crosshair length to better match the game's Bio scope.
+  - Procedural **Bio scope** and **high-power Duplex** reticles now run all the way into the eyepiece ring; the procedural **ACOG** bars are longer too. All follow the eyepiece ring size.
+- **Smooth reticle sway:** fixed the reticle and eyepiece ring shaking during fast camera turns with sway on, which looked like stutter or an FPS drop with frame generation.
+- **Tidier panel:** with One-View Scope turned off, its other options are hidden, and none of its work runs in the game.
+
+### Fixes
+- **CQBR bullet alignment:** moved One-View's camera pose update to `LockScene` (before RE Engine bakes the GPU `ViewMatrix`) and restored `MainCamera` cleanly in `EndRendering`, fixing bullets landing below/left of the crosshair on the CQBR (`wp4402`).
+- **Bio scope freeze:** disabled `DrawSelf` on both `ScopeCamera` and its child `WeaknessCamera` so the Bio scope no longer freezes when aiming.
+- **Shoot / reload FPS drop:** kept `ScopeCamera` and `WeaknessCamera` disabled while One-View is enabled instead of forcing them back on during transitions, preventing extra scene renders from leaking and dropping FPS after firing or reloading.
+- **SR M1903 bolt-chamber & hand/lens flash:** deferred rifle and character mesh restoration until `MainCamera` pulls back (`> 0.65 m`) and held a level camera rotation through the brief pre-pullback bolt tilt, eliminating both Leon's hand flash and the diagonal 3D scope lens flash when chambering the bolt.
+- **Weapon-switch holster camera dip:** prevented One-View from pitching the camera toward the ground when switching away from a scoped rifle mid-aim.
+- **Inventory exit & Bio thermal recovery:** added a clean Inventory exit gate and re-attached the Bio thermal `CustomFilter` if RE4 clears it on Inventory exit.
+
+### Known issues
+- **Force thermal on ACOG / high-power scopes:** weak points don't glow on those scopes. The game only tracks weak points for the Bio scope.
+- **Deeper bio scope blue** darkens all cold surfaces evenly. The original scope is a little lighter up close, so nearby walls can look slightly darker than in the original.
+- The weak-point glow can show through a wall or crate standing in front of the Plaga.
+- Turning One-View Scope on in the middle of a session may need a game restart before the weak-point glow appears.
+- Other known issues from v0.7.6 still apply.
 
 ## v0.7.6
 
