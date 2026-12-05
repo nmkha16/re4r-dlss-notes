@@ -48,6 +48,7 @@ Your settings are kept.
 - **Tidier panel:** with One-View Scope turned off, its other options are hidden, and none of its work runs in the game.
 
 ### Fixes
+- **One-View with ReShade RenoDX HDR:** aiming with One-View on only zoomed in: no eyepiece ring, reticle, thermal view or weak points. RenoDX switches the game's picture to a higher-precision format, and One-View now works with it.
 - **CQBR bullet alignment:** moved One-View's camera pose update to `LockScene` (before RE Engine bakes the GPU `ViewMatrix`) and restored `MainCamera` cleanly in `EndRendering`, fixing bullets landing below/left of the crosshair on the CQBR (`wp4402`).
 - **Bio scope freeze:** disabled `DrawSelf` on both `ScopeCamera` and its child `WeaknessCamera` so the Bio scope no longer freezes when aiming.
 - **Shoot / reload FPS drop:** kept `ScopeCamera` and `WeaknessCamera` disabled while One-View is enabled instead of forcing them back on during transitions, preventing extra scene renders from leaking and dropping FPS after firing or reloading.
