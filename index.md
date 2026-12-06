@@ -11,11 +11,31 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.7](#v077) · [v0.7.6](#v076) · [v0.7.5](#v075) · [v0.7.4](#v074) ·
-[v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) · [v0.5.0](#v050) ·
-[v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) · [v0.3.3](#v033) ·
-[v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) · [v0.1.5](#v015) ·
-[v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.7.8](#v078) · [v0.7.7](#v077) · [v0.7.6](#v076) · [v0.7.5](#v075) ·
+[v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) ·
+[v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) ·
+[v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) ·
+[v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+
+## v0.7.8
+
+*2026-12-06*
+
+### Install / update
+- **Main Fluffy download:** `re4r-dlss-v0.7.8-fluffy.zip`, the main mod and the runtime add-ons for your card.
+- **Optional Simplified Chinese download:** `re4r-dlss-v0.7.8-zh-CN-fluffy.zip`. Import it next to the main ZIP and enable it under **RE4R DLSS + FSR4 (Main)** with its **+** button.
+- **Manual update:** extract `re4r-dlss-v0.7.8-update.zip` into the game folder. For Chinese, also copy the optional add-on's `reframework` folder into the game folder.
+
+Your settings are kept.
+
+### One-View Scope — Optical Glass Refraction, Bio Softness & UI Redesign
+- **Optical glass refraction (ACOG & High-Power):** added an **Optical glass refraction** slider (`0.00`–`1.00`, default `0.50`) that adds convex barrel lens refraction, subtle edge chromatic aberration, coated glass rim shading, and a faint curved lens sheen. The center aim point stays 100% undistorted, and the pass runs before Frame Generation's HUD-less copy so DLSS-G / FSR3 smoothly interpolates the refracted scope view at full generated FPS.
+- **Bio scope low-res softness:** added a **Bio scope softness** slider (`0.00`–`1.00`, default `0.00`) using a zero-reallocation `540p → 220p` downsample + bilinear upscale pass so you can dial in the soft low-res vanilla Bio Scope texture look while keeping the reticle razor-sharp on top.
+- **Pure black eyepiece ring & soft lens edge vignette:** changed the eyepiece mask from dark grey to true `#000000` pure black and added an optional **Soft lens edge vignette** toggle under **Eyepiece ring** to match the vanilla scope tube shadow.
+- **Redesigned Scopes page UI:** reorganized the **Scopes** page into collapsible **Reticle**, **Lens Effects**, and **Mesh Visibility** sections with indented sub-options for cleaner navigation, plus a muted version/author header line at the top of the panel.
+
+### Fixes
+- **Bio Scope exit flicker:** added a 2-frame eyepiece/reticle exit hold when leaving Bio Scope thermal vision so trailing in-flight thermal frames no longer flash full-screen without the eyepiece ring (especially noticeable when Frame Generation is set to `1x` or while moving on exit).
 
 ## v0.7.7
 
