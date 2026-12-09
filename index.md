@@ -11,11 +11,44 @@ Generation with NVIDIA Reflex.
 
 **Download:** [RE4 DLSS on Nexus Mods](https://www.nexusmods.com/residentevil42023/mods/7795)
 
-Newest version first. Versions: [v0.7.8](#v078) · [v0.7.7](#v077) · [v0.7.6](#v076) · [v0.7.5](#v075) ·
-[v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) · [v0.6.0](#v060) ·
-[v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) · [v0.3.4](#v034) ·
-[v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) · [v0.2.0](#v020) ·
-[v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) · [v0.1.0](#v010)
+Newest version first. Versions: [v0.7.9](#v079) · [v0.7.8](#v078) · [v0.7.7](#v077) · [v0.7.6](#v076) ·
+[v0.7.5](#v075) · [v0.7.4](#v074) · [v0.7.3](#v073) · [v0.7.2](#v072) · [v0.7.1](#v071) · [v0.7.0](#v070) ·
+[v0.6.0](#v060) · [v0.5.0](#v050) · [v0.4.2](#v042) · [v0.4.1](#v041) · [v0.4.0](#v040) · [v0.3.5](#v035) ·
+[v0.3.4](#v034) · [v0.3.3](#v033) · [v0.3.2](#v032) · [v0.3.1](#v031) · [v0.3.0](#v030) · [v0.2.1](#v021) ·
+[v0.2.0](#v020) · [v0.1.5](#v015) · [v0.1.4](#v014) · [v0.1.3](#v013) · [v0.1.2](#v012) · [v0.1.1](#v011) ·
+[v0.1.0](#v010)
+
+## v0.7.9
+
+*2026-12-09*
+
+### Install / update
+- **Main Fluffy download:** `re4r-dlss-v0.7.9-fluffy.zip`, the main mod and the runtime add-ons for your card.
+- **Manual update:** extract `re4r-dlss-v0.7.9-update.zip` into the game folder. It now holds only the mod's own two files (`re4dlss.dll` and the panel, `re4dlss_ui.lua`). NVIDIA, AMD and REFramework files come with the Fluffy download, and an existing install already has them.
+- **Simplified Chinese:** there is no new Chinese download this time. The v0.7.8 Chinese add-on still works with v0.7.9.
+
+Your settings are kept.
+
+### One-View Scope has moved to its own mod
+- One-View Scope is no longer part of re4r-dlss. It now lives in the separate **re4r-scopes-fix** mod: the single-view zoomed scopes, the reticles, the eyepiece ring, the 3D scope, the Bio scope's thermal look and weak points, and the optical glass. The **Scopes** page's One-View options are gone from this panel.
+- Without re4r-scopes-fix, scopes work as in v0.7.5: the game's own scopes, with **Scope Fix** keeping the Bio, ACOG and high-power scopes sharp and smooth with frame generation.
+- Your One-View settings from v0.7.6–v0.7.8 aren't carried over to re4r-scopes-fix. Set them again in its panel.
+
+### Working together with re4r-scopes-fix (new)
+- When both mods are installed, re4r-scopes-fix draws at re4r-dlss's frame generation point:
+  - the view through the lens is part of the scene, so frame generation interpolates it and panning while scoped stays smooth;
+  - the reticle, eyepiece ring and 3D scope are treated like the HUD, so they don't ghost on generated frames.
+- re4r-dlss's DLSS can upscale the Bio scope's thermal view (re4r-scopes-fix's **Bio scope DLSS upscaling** setting).
+- While re4r-scopes-fix's One-View is on, re4r-dlss keeps the main view's DLSS history when you zoom in (no smeared grass), and leaves the game's reticle texture alone.
+- Nothing to set up: re4r-scopes-fix finds re4r-dlss by itself.
+
+### Also in this version (from v0.7.6–v0.7.8)
+- **FSR frame generation:** no crash when the game makes a new swapchain, for example on a display mode or HDR change (from v0.7.6).
+- **ReShade RenoDX HDR:** frame generation's HUD-less copy works with RenoDX's higher-precision picture (from v0.7.7).
+
+### Known issues
+- One-View features need re4r-scopes-fix now.
+- Other known issues from v0.7.6 still apply.
 
 ## v0.7.8
 
