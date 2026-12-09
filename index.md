@@ -25,7 +25,7 @@ Newest version first. Versions: [v0.7.9](#v079) · [v0.7.8](#v078) · [v0.7.7](#
 ### Install / update
 - **Main Fluffy download:** `re4r-dlss-v0.7.9-fluffy.zip`, the main mod and the runtime add-ons for your card.
 - **Manual update:** extract `re4r-dlss-v0.7.9-update.zip` into the game folder. It now holds only the mod's own two files (`re4dlss.dll` and the panel, `re4dlss_ui.lua`). NVIDIA, AMD and REFramework files come with the Fluffy download, and an existing install already has them.
-- **Simplified Chinese:** there is no new Chinese download this time. The v0.7.8 Chinese add-on still works with v0.7.9.
+- **Optional Simplified Chinese download:** `re4r-dlss-v0.7.9-zh-CN-fluffy.zip`. Import it next to the main ZIP and enable it under **RE4R DLSS + FSR4 (Main)** with its **+** button. For a manual update, copy its `reframework` folder into the game folder. It drops the strings for the removed Scopes page.
 
 Your settings are kept.
 
